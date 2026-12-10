@@ -1,4 +1,5 @@
 # Studio Reader V3
+<img width="1410" height="1118" alt="image" src="https://github.com/user-attachments/assets/eafe32f3-130a-4b3b-a717-f8bd7ab35c12" />
 
 A lightweight, fast, and clean document reader — PDF, Okular, Markdown & Text.
 
