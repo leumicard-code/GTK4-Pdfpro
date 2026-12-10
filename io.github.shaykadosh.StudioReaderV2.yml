@@ -1,0 +1,23 @@
+id: io.github.shaykadosh.StudioReaderV2
+runtime: org.gnome.Platform
+runtime-version: '50'
+sdk: org.gnome.Sdk
+command: studio-reader
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --filesystem=home
+modules:
+  - name: studio-reader
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 target/release/studio-reader /app/bin/studio-reader
+      - install -Dm755 lib/libpdfium.so /app/lib/libpdfium.so
+      - install -Dm644 data/io.github.shaykadosh.StudioReaderV2.desktop /app/share/applications/io.github.shaykadosh.StudioReaderV2.desktop
+      - install -Dm644 data/io.github.shaykadosh.StudioReaderV2.metainfo.xml /app/share/metainfo/io.github.shaykadosh.StudioReaderV2.metainfo.xml
+      - install -Dm644 data/io.github.shaykadosh.StudioReaderV2.svg /app/share/icons/hicolor/scalable/apps/io.github.shaykadosh.StudioReaderV2.svg
+    sources:
+      - type: dir
+        path: .
